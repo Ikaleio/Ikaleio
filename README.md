@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img alt="Ikaleio. He / His" src="assets/banner-light.svg" width="100%">
+    <img alt="Ikaleio" src="assets/banner-light.svg" width="100%">
   </picture>
 </p>
 

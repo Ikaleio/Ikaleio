@@ -33,7 +33,7 @@ Priority when rules conflict:
 Readers:
 
 - [MUST] Readers see the README inside GitHub's column: 846px wide at a 1440px viewport and 308px wide at a 390px viewport. Every asset scales down to the 308px column without horizontal overflow.
-- [SHOULD] Text drawn by the asset scripts renders at 10px or larger on screen in the 308px column. The banner gets there with an internal `@media (max-width: 520px)` rule that enlarges its pronoun line. Card renderer text is exempt, because the renderer fixes its sizes. At 308px the smallest card text renders at about 8.5 to 9.2px.
+- [SHOULD] Text drawn by the asset scripts renders at 10px or larger on screen in the 308px column. The banner's only text is the 60px display name, which renders at about 21px there; its internal `@media (max-width: 520px)` rule just fades the dot field. Card renderer text is exempt, because the renderer fixes its sizes. At 308px the smallest card text renders at about 8.5 to 9.2px.
 - [SHOULD] Readers read both English and Chinese. Each statement appears in both languages, English first. Decision. Source: GitHub's interface language is English, and the user asked for bilingual copy.
 - [SHOULD] Readers scan, they do not read. Each statement fits on one line at 846px.
 
@@ -60,14 +60,14 @@ Page type: **single-column stacked document**. The host fixes the column. The RE
 
 Composition, top to bottom:
 
-1. **Identity group (first viewport, no heading).** In order: identity banner, bilingual statements, stack strip, link row. This mirrors the ikale.io hero order: name, pronouns, bio, stack, social links.
+1. **Identity group (first viewport, no heading).** In order: identity banner, bilingual statements, stack strip, link row. This mirrors the ikale.io hero order: name, bio, stack, social links. ikale.io's pronouns are left out because GitHub's profile sidebar already shows them.
 2. **Card sections (primary content).** Each section is a centered `h2` followed by one card row or grid.
 3. **Data visuals (secondary content).** The statistic card pair, then the full-width contribution animation.
 4. **End.** One sign-off line in `<sub>`, centered. Nothing follows it.
 
 Rules for the identity group:
 
-- [SHOULD] The banner carries the display name and the pronoun line only. Statements, links, and the stack appear below it as README content, never inside the banner. Decision. Source: text inside images is not selectable and cannot be translated.
+- [SHOULD] The banner carries the display name and its cursor only. Statements, links, and the stack appear below it as README content, never inside the banner. Decision. Source: text inside images is not selectable and cannot be translated.
 - [SHOULD] Each fact appears once in the identity group. Statements do not restate the banner, and statements do not name tools that the stack strip already shows. Source: the user found a role line, repeated in both languages and again in a statement, redundant.
 - [SHOULD] The first statement is the ikale.io bio, word for word in both languages.
 
@@ -89,8 +89,7 @@ README text:
 SVG asset text:
 
 - [SHOULD] The display name is Geist Mono 600, 60px, letter-spacing −1.5px, drawn as outlined paths in `foreground`. This is the ikale.io name at `font-semibold tracking-tight`. Decision. Source: SVGs in `<img>` cannot load web fonts, and most viewers lack Geist Mono.
-- [SHOULD] A `_` cursor in `primary`, outlined from the same font, follows the display name. The name and the cursor center as one mark, like the `ikaleio_` mark in the ikale.io nav.
-- [SHOULD] The pronoun line is 20px weight 500 in `mutedForeground`, using the mono stack `"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`. It reads the same in both languages, so the banner shows it once.
+- [SHOULD] A `_` cursor in `primary`, outlined from the same font, follows the display name. The name and the cursor center as one mark on both axes, like the `ikaleio_` mark in the ikale.io nav.
 - [SHOULD] Text over the dot field gets a halo: a stroke in the banner `background` color, 4px wide, painted under the fill (`paint-order: stroke`).
 - [SHOULD] Card text is set by the card renderer: titles 600 18px, values 600 14px, descriptions 400 13px, metadata 400 12px, all in `'Segoe UI', Ubuntu, sans-serif`. Do not post-process card SVGs to change fonts.
 
@@ -143,7 +142,7 @@ Implementation: `scripts/theme.ts` exports `theme.light` and `theme.dark` with t
 |---|---|---|---|---|---|
 | Banner surface | `background` | `#f4ede1` | `#1e1e1e` | `--chatcn-bg` | Banner fill and text halo |
 | Primary text | `foreground` | `#132548` | `#ebebeb` | `--chatcn-fg` | Display name, card titles, dots, snake |
-| Secondary text | `mutedForeground` | `#57647b` | `#929292` | `--chatcn-fg-subtle` | Pronoun line, card body, card icons, stack icons |
+| Secondary text | `mutedForeground` | `#57647b` | `#929292` | `--chatcn-fg-subtle` | Card body, card icons, stack icons |
 | Border | `border` | `#d5cdbe` | `#393939` | `--chatcn-border` | Banner and card strokes |
 | Accent | `primary` | `#d24f39` | `#ee8361` | `--chatcn-accent` | Non-text marks, display cursor |
 | Empty cell | `contributionEmpty` | `#d5cdbe` | `#393939` | `--chatcn-border` | Contribution animation |
@@ -202,12 +201,12 @@ Equal-height pair. Scale both cards to the smaller natural height and give each 
 ## 6. Copy and Number Formats
 
 - [SHOULD] Section titles read `English · 中文` with a middle dot and single spaces, and no emoji.
-- [SHOULD] Lists inside the banner use ` / ` as the separator, for example `He / His`.
 - [SHOULD] The link row separates links with ` · `. Each label is the service name or the visible address: a domain, `Telegram`, or the email address.
 - [SHOULD] English uses sentence case and ends statements with a period. Chinese uses full-width punctuation (`，。、（）`), with one space between Chinese and Latin text or digits.
 - [SHOULD] Repository and tool names keep their exact casing (`lm-detector`, `Bun`).
 - [SHOULD] Numbers inside cards keep the renderer format: thousands as `1.5k`, ratios as percentages with two decimals. README text does not restate card numbers, because they change daily.
 - [MUST] Copy states only facts that the user gave or that the repositories show. Do not invent roles, achievements, or counts.
+- [MUST] Personal background (who the user is, where they are from, what they did before) comes only from the ikale.io bio. Facts the user gave elsewhere but left out of ikale.io stay out of the README and the assets too. Source: user requirement.
 
 ## 7. Anti-Patterns
 

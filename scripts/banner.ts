@@ -6,29 +6,25 @@ const height = 220;
 const center = width / 2;
 
 const displayName = "Ikaleio";
-const pronouns = "He / His";
-const monoStack = `"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
 
-// Below this rendered width the 20px pronoun line would drop under 11px on screen.
+// Below this rendered width the dot field would crowd the name, so it fades.
 const narrowBreakpoint = 520;
 
 const nameSize = 60;
 const nameLetterSpacing = -1.5;
-const nameBaseline = 112;
-const pronounsBaseline = 150;
 
 const fontPath = Bun.resolveSync("@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff", import.meta.dir);
 const font = opentype.parse(await Bun.file(fontPath).arrayBuffer());
 
-/** Outlines `text` from `x` on the name baseline and returns the path and where the pen stopped. */
-function outline(text: string, x: number): { path: opentype.Path; end: number } {
+/** Outlines `text` from `x` on `baseline` and returns the path and where the pen stopped. */
+function outline(text: string, x: number, baseline: number): { path: opentype.Path; end: number } {
   const scale = nameSize / font.unitsPerEm;
   const path = new opentype.Path();
   let pen = x;
   let previous: opentype.Glyph | undefined;
   for (const glyph of font.stringToGlyphs(text)) {
     if (previous) pen += font.getKerningValue(previous, glyph) * scale + nameLetterSpacing;
-    path.extend(glyph.getPath(pen, nameBaseline, nameSize));
+    path.extend(glyph.getPath(pen, baseline, nameSize));
     pen += (glyph.advanceWidth ?? 0) * scale;
     previous = glyph;
   }
@@ -49,12 +45,15 @@ function serialize(path: opentype.Path): string {
 }
 
 // The name and its trailing cursor are centered as one mark, like `ikaleio_` in the ikale.io nav.
-const probe = outline(displayName, 0);
-const probeCursor = outline("_", probe.end).path.getBoundingBox();
-const nameLeft = center - (probeCursor.x2 - probe.path.getBoundingBox().x1) / 2 - probe.path.getBoundingBox().x1;
-const name = outline(displayName, nameLeft);
+const probeName = outline(displayName, 0, 0);
+const probe = new opentype.Path();
+probe.extend(probeName.path);
+probe.extend(outline("_", probeName.end, 0).path);
+const box = probe.getBoundingBox();
+const nameBaseline = height / 2 - (box.y1 + box.y2) / 2;
+const name = outline(displayName, center - (box.x1 + box.x2) / 2, nameBaseline);
 const namePath = serialize(name.path);
-const cursorPath = serialize(outline("_", name.end).path);
+const cursorPath = serialize(outline("_", name.end, nameBaseline).path);
 
 function mix(from: string, to: string, amount: number): string {
   const channels = [1, 3, 5].map((i) => {
@@ -126,29 +125,21 @@ function dotField(mode: Mode): string {
 }
 
 export function banner(mode: Mode): string {
-  const { background, foreground, mutedForeground, border, primary } = theme[mode];
+  const { background, foreground, border, primary } = theme[mode];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">
-<title id="title">${displayName}. ${pronouns}</title>
+<title id="title">${displayName}</title>
 <style>
 .halo{stroke:${background};stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
-.pronouns{font-family:${monoStack};font-size:20px;font-weight:500;fill:${mutedForeground};text-anchor:middle}
 .cursor{animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
-@media (max-width:${narrowBreakpoint}px){
-.field{opacity:.4}
-.name{transform:translateY(-8px)}
-.pronouns{font-size:32px;transform:translateY(8px)}
-}
+@media (max-width:${narrowBreakpoint}px){.field{opacity:.4}}
 </style>
 <rect width="${width}" height="${height}" fill="${background}"/>
 <g class="field" fill="none" stroke-width="2">${dotField(mode)}</g>
 <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" fill="none" stroke="${border}"/>
-<g class="name">
 <path class="halo" d="${namePath}" fill="${foreground}"/>
 <path class="halo cursor" d="${cursorPath}" fill="${primary}"/>
-</g>
-<text class="pronouns halo" x="${center}" y="${pronounsBaseline}">${pronouns}</text>
 </svg>
 `;
 }
