@@ -13,7 +13,7 @@
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #fafafa;
+            fill: #ebebeb;
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -22,15 +22,15 @@
           }
           
     .description {
-      font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif;fill: #a1a1aa;
+      font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif;fill: #929292;
       
     }
-    .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a1a1aa }
+    .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #929292 }
     .badge { font: 600 11px 'Segoe UI', Ubuntu, Sans-Serif; }
-    .badge rect { opacity: 0.2; stroke: #a1a1aa }
-    .badge text { fill: #a1a1aa }
+    .badge rect { opacity: 0.2; stroke: #929292 }
+    .badge text { fill: #929292 }
 
-    .stat { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a1a1aa }
+    .stat { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #929292 }
     .stagger {
       opacity: 0;
       animation: fadeInAnimation 0.3s ease-in-out forwards;
@@ -38,7 +38,7 @@
     .not_bold { font-weight: 400 }
     .bold { font-weight: 700 }
     .icon {
-      fill: #a1a1aa;
+      fill: #929292;
       display: block;
     }
   
@@ -78,9 +78,9 @@
           class="card-bg"
           x="0.5"
           y="0.5"
-          rx="12"
+          rx="0"
           height="99%"
-          stroke="#27272a"
+          stroke="#393939"
           width="399"
           fill="#00000000"
           stroke-opacity="1"

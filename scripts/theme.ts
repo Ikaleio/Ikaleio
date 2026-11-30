@@ -1,23 +1,24 @@
-// Values come from app/app.css in Ikaleio/ikaleio-homepage. The contribution levels mix
-// `primary` with GitHub's page background at 30%, 55%, 80%, and 100%.
+// Values come from app/app.css in Ikaleio/ikaleio-homepage: --chatcn-bg, --chatcn-gray-1000,
+// --chatcn-gray-800, --chatcn-gray-400 and --chatcn-accent, converted from oklch. The contribution
+// levels mix `primary` with GitHub's page background at 30%, 55%, 80%, and 100%.
 export const theme = {
   light: {
-    background: "#fafafa",
-    foreground: "#18181b",
-    mutedForeground: "#71717a",
-    border: "#e4e4e7",
-    primary: "#6467f2",
-    contributionEmpty: "#e4e4e7",
-    contributionLevels: ["#d1d1fb", "#aaabf8", "#8385f5", "#6467f2"],
+    background: "#f4ede1",
+    foreground: "#132548",
+    mutedForeground: "#57647b",
+    border: "#d5cdbe",
+    primary: "#d24f39",
+    contributionEmpty: "#d5cdbe",
+    contributionLevels: ["#f2cac4", "#e69e92", "#db7261", "#d24f39"],
   },
   dark: {
-    background: "#0a0a0b",
-    foreground: "#fafafa",
-    mutedForeground: "#a1a1aa",
-    border: "#27272a",
-    primary: "#6467f2",
-    contributionEmpty: "#27272a",
-    contributionLevels: ["#272b59", "#3d408f", "#5356c6", "#6467f2"],
+    background: "#1e1e1e",
+    foreground: "#ebebeb",
+    mutedForeground: "#929292",
+    border: "#393939",
+    primary: "#ee8361",
+    contributionEmpty: "#393939",
+    contributionLevels: ["#50332d", "#895040", "#c16c52", "#ee8361"],
   },
 };
 

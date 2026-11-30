@@ -1,22 +1,20 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img alt="Ikaleio. Student / Indie Developer / Former OIer. 学生 / 独立开发者 / 前信息学竞赛生" src="assets/banner-light.svg" width="100%">
+    <img alt="Ikaleio. He / His" src="assets/banner-light.svg" width="100%">
   </picture>
 </p>
 
+<p align="center">A college student who loves computer science, with some experience in SWE and AI.<br>爱好计算机科学的大学生，具有一定 SWE 和 AI 方向经验。</p>
+
 <p align="center">Building <a href="https://github.com/Ikaleio/lm-detector">lm-detector</a>, model fingerprint detection, and <a href="https://github.com/Ikaleio/monoize">monoize</a>, a Rust gateway for LLM APIs.<br>正在做 <a href="https://github.com/Ikaleio/lm-detector">lm-detector</a>（模型指纹检测）和 <a href="https://github.com/Ikaleio/monoize">monoize</a>（Rust 写的 LLM API 网关）。</p>
-
-<p align="center">College student from China and former competitive programmer.<br>来自中国的大学生，前信息学竞赛生。</p>
-
-<p align="center">Full-stack development and DevOps, mostly with TypeScript, Bun and Rust.<br>做全栈开发和 DevOps，主要用 TypeScript、Bun 和 Rust。</p>
 
 <p align="center">Tinkering with coding agents and their tooling: <a href="https://github.com/Ikaleio/skills">skills</a>, browser automation and MCP servers.<br>在折腾 coding agent 及其工具，包括 <a href="https://github.com/Ikaleio/skills">skills</a>、浏览器自动化和 MCP 服务器。</p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-    <img alt="TypeScript, React, Tailwind CSS, Bun, Rust, Python, Docker, Linux, Cloudflare, Vercel, Git" src="assets/stack-light.svg">
+    <img alt="TypeScript, React, Bun, Rust, Docker" src="assets/stack-light.svg">
   </picture>
 </p>
 

@@ -6,50 +6,55 @@ const height = 220;
 const center = width / 2;
 
 const displayName = "Ikaleio";
-const roleEn = "Student / Indie Developer / Former OIer";
-const roleZh = "学生 / 独立开发者 / 前信息学竞赛生";
-const sansStack = `"Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif`;
+const pronouns = "He / His";
+const monoStack = `"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
 
-// Below this rendered width the 20px role line would drop under 11px on screen.
+// Below this rendered width the 20px pronoun line would drop under 11px on screen.
 const narrowBreakpoint = 520;
 
-const nameBaseline = 101;
-const roleEnBaseline = 135;
-const roleZhBaseline = 161;
+const nameSize = 60;
+const nameLetterSpacing = -1.5;
+const nameBaseline = 112;
+const pronounsBaseline = 150;
 
-const fontPath = Bun.resolveSync("@fontsource/noto-serif-sc/files/noto-serif-sc-latin-700-normal.woff", import.meta.dir);
+const fontPath = Bun.resolveSync("@fontsource/geist-mono/files/geist-mono-latin-600-normal.woff", import.meta.dir);
 const font = opentype.parse(await Bun.file(fontPath).arrayBuffer());
 
-function outlineName(x: number): opentype.Path {
-  const fontSize = 60;
-  const letterSpacing = -1.5;
-  const scale = fontSize / font.unitsPerEm;
+/** Outlines `text` from `x` on the name baseline and returns the path and where the pen stopped. */
+function outline(text: string, x: number): { path: opentype.Path; end: number } {
+  const scale = nameSize / font.unitsPerEm;
   const path = new opentype.Path();
   let pen = x;
   let previous: opentype.Glyph | undefined;
-  for (const glyph of font.stringToGlyphs(displayName)) {
-    if (previous) pen += font.getKerningValue(previous, glyph) * scale + letterSpacing;
-    path.extend(glyph.getPath(pen, nameBaseline, fontSize));
+  for (const glyph of font.stringToGlyphs(text)) {
+    if (previous) pen += font.getKerningValue(previous, glyph) * scale + nameLetterSpacing;
+    path.extend(glyph.getPath(pen, nameBaseline, nameSize));
     pen += (glyph.advanceWidth ?? 0) * scale;
     previous = glyph;
   }
-  return path;
+  return { path, end: pen + nameLetterSpacing };
 }
 
-// Measured at y = nameBaseline, so y1 and y2 are absolute.
-const measured = outlineName(0).getBoundingBox();
-const nameWidth = measured.x2 - measured.x1;
-const nameLeft = center - nameWidth / 2;
-const namePath = outlineName(nameLeft - measured.x1)
-  .commands.map((command) => {
-    // opentype.js 2.0.0's toPathData writes NaN into some curves, and getPath drops Z, so serialize here.
-    if (command.type === "Z") return "";
-    const control = command.type === "Q" ? `${command.x1.toFixed(2)} ${command.y1.toFixed(2)} ` : "";
-    return `${command.type === "M" ? "Z" : ""}${command.type}${control}${command.x.toFixed(2)} ${command.y.toFixed(2)}`;
-  })
-  .join("")
-  .slice(1)
-  .concat("Z");
+function serialize(path: opentype.Path): string {
+  return path.commands
+    .map((command) => {
+      // opentype.js 2.0.0's toPathData writes NaN into some curves, and getPath drops Z, so serialize here.
+      if (command.type === "Z") return "";
+      const control = command.type === "Q" ? `${command.x1.toFixed(2)} ${command.y1.toFixed(2)} ` : "";
+      return `${command.type === "M" ? "Z" : ""}${command.type}${control}${command.x.toFixed(2)} ${command.y.toFixed(2)}`;
+    })
+    .join("")
+    .slice(1)
+    .concat("Z");
+}
+
+// The name and its trailing cursor are centered as one mark, like `ikaleio_` in the ikale.io nav.
+const probe = outline(displayName, 0);
+const probeCursor = outline("_", probe.end).path.getBoundingBox();
+const nameLeft = center - (probeCursor.x2 - probe.path.getBoundingBox().x1) / 2 - probe.path.getBoundingBox().x1;
+const name = outline(displayName, nameLeft);
+const namePath = serialize(name.path);
+const cursorPath = serialize(outline("_", name.end).path);
 
 function mix(from: string, to: string, amount: number): string {
   const channels = [1, 3, 5].map((i) => {
@@ -123,41 +128,27 @@ function dotField(mode: Mode): string {
 export function banner(mode: Mode): string {
   const { background, foreground, mutedForeground, border, primary } = theme[mode];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">
-<title id="title">${displayName}. ${roleEn}. ${roleZh}</title>
+<title id="title">${displayName}. ${pronouns}</title>
 <style>
-.role{font-family:${sansStack};font-weight:500;fill:${mutedForeground};stroke:${background};stroke-width:4px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle}
-.role-en{font-size:20px}
-.role-zh{font-size:18px}
-.shimmer{animation:shimmer 6s linear infinite}
-@keyframes shimmer{to{transform:translateX(${(-nameWidth).toFixed(2)}px)}}
-@media (prefers-reduced-motion:reduce){.shimmer{animation:none}}
+.halo{stroke:${background};stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+.pronouns{font-family:${monoStack};font-size:20px;font-weight:500;fill:${mutedForeground};text-anchor:middle}
+.cursor{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
 @media (max-width:${narrowBreakpoint}px){
 .field{opacity:.4}
-.name{transform:translateY(-11px)}
-.role-en{font-size:32px;transform:translateY(-1px)}
-.role-zh{font-size:28px;transform:translateY(9.5px)}
+.name{transform:translateY(-8px)}
+.pronouns{font-size:32px;transform:translateY(8px)}
 }
 </style>
-<defs>
-<clipPath id="surface"><rect width="${width}" height="${height}" rx="12"/></clipPath>
-<clipPath id="name-outline"><path d="${namePath}"/></clipPath>
-<linearGradient id="name-gradient">
-<stop offset="0" stop-color="${foreground}"/>
-<stop offset=".25" stop-color="${primary}"/>
-<stop offset=".5" stop-color="${foreground}"/>
-<stop offset=".75" stop-color="${primary}"/>
-<stop offset="1" stop-color="${foreground}"/>
-</linearGradient>
-</defs>
-<rect width="${width}" height="${height}" rx="12" fill="${background}"/>
-<g class="field" clip-path="url(#surface)" fill="none" stroke-width="2">${dotField(mode)}</g>
-<rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="11.5" fill="none" stroke="${border}"/>
+<rect width="${width}" height="${height}" fill="${background}"/>
+<g class="field" fill="none" stroke-width="2">${dotField(mode)}</g>
+<rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" fill="none" stroke="${border}"/>
 <g class="name">
-<path d="${namePath}" fill="${background}" stroke="${background}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/>
-<g clip-path="url(#name-outline)"><rect class="shimmer" x="${nameLeft.toFixed(2)}" y="${measured.y1.toFixed(2)}" width="${(nameWidth * 2).toFixed(2)}" height="${(measured.y2 - measured.y1).toFixed(2)}" fill="url(#name-gradient)"/></g>
+<path class="halo" d="${namePath}" fill="${foreground}"/>
+<path class="halo cursor" d="${cursorPath}" fill="${primary}"/>
 </g>
-<text class="role role-en" x="${center}" y="${roleEnBaseline}">${roleEn}</text>
-<text class="role role-zh" x="${center}" y="${roleZhBaseline}">${roleZh}</text>
+<text class="pronouns halo" x="${center}" y="${pronounsBaseline}">${pronouns}</text>
 </svg>
 `;
 }

@@ -5,10 +5,11 @@
     "": {
       "name": "ikaleio",
       "dependencies": {
-        "@fontsource/noto-serif-sc": "^5.3.1",
+        "@fontsource/geist-mono": "^5.3.0",
         "@stats-organization/github-readme-stats-core": "^2.2.1",
         "generate-snake-animation": "^3.5.0",
         "opentype.js": "^2.0.0",
+        "simple-icons": "^16.39.0",
       },
       "devDependencies": {
         "@types/bun": "latest",
@@ -17,7 +18,7 @@
     },
   },
   "packages": {
-    "@fontsource/noto-serif-sc": ["@fontsource/noto-serif-sc@5.3.1", "", {}, "sha512-nIK2HyNGcUi2TGwIfrk2MItkh0O3Y5+TI8iPfPSzoNY6uyXYfQ9qqch8czk3aa1VhV4EU52uwCYCe1UDKJELpg=="],
+    "@fontsource/geist-mono": ["@fontsource/geist-mono@5.3.0", "", {}, "sha512-UtJ1BBBCVpMYdIcW7nEB45UAoAw5M53ZXs2t0ciPW+IokuAAIc56M8+kW5tXbRJCTpDw4XTtU7proT6NdQAHTg=="],
 
     "@stats-organization/github-readme-stats-core": ["@stats-organization/github-readme-stats-core@2.2.1", "", { "dependencies": { "axios": "^1.18.1", "emoji-name-map": "^2.0.3", "github-username-regex": "^1.0.0" } }, "sha512-DbyE15gGqIrS7FUHlwdsELK18mWHqCkJJepn5QcMYflJGsN+Ko/Bp6sAGFH7rvGZxtW3WDLKEIen8rLnT+YyIQ=="],
 
@@ -90,6 +91,8 @@
     "opentype.js": ["opentype.js@2.0.0", "", { "bin": { "ot": "bin/ot" } }, "sha512-kCyjv6xdDY1W/jLWZ/L3QhhTlKUqDZMQ5+Jdlw12b3dXkKNpYBqqlMMj0YDQPShWFTMwgZI1hG14kN3XUDSg/A=="],
 
     "proxy-from-env": ["proxy-from-env@2.1.0", "", {}, "sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA=="],
+
+    "simple-icons": ["simple-icons@16.39.0", "", {}, "sha512-LHSABBcOUtTnBTclT0cNigYQkcYrJQONMD3E3FTIfkg3i2BOH7y8U8dYJapwxODMLgK5QRNlmKGzLZF1gLE6mQ=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
   }

@@ -8,12 +8,12 @@
         role="img"
         aria-labelledby="descId"
       >
-        <title id="titleId">GitHub Stats, Rank: A-</title>
-        <desc id="descId">Total Stars Earned: 3280, Total Commits  (last year) : 787, Total PRs: 29, Total Issues: 86, Contributed to (last year): 9</desc>
+        <title id="titleId">GitHub Stats, Rank: A</title>
+        <desc id="descId">Total Stars Earned: 3347, Total Commits  (last year) : 789, Total PRs: 76, Total Issues: 89, Contributed to (last year): 31</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #fafafa;
+            fill: #ebebeb;
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -22,7 +22,7 @@
           }
           
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #a1a1aa;
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #929292;
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -33,7 +33,7 @@
       animation: fadeInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text {
-      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a1a1aa;
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #929292;
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
     .rank-percentile-header {
@@ -46,18 +46,18 @@
     .not_bold { font-weight: 400 }
     .bold { font-weight: 700 }
     .icon {
-      fill: #a1a1aa;
+      fill: #929292;
       display: block;
     }
 
     .rank-circle-rim {
-      stroke: #6467f2;
+      stroke: #ee8361;
       fill: none;
       stroke-width: 6;
       opacity: 0.2;
     }
     .rank-circle {
-      stroke: #6467f2;
+      stroke: #ee8361;
       stroke-dasharray: 250;
       fill: none;
       stroke-width: 6;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 73.64515943275178;
+        stroke-dashoffset: 53.3165440162069;
       }
     }
   
@@ -114,9 +114,9 @@
           class="card-bg"
           x="0.5"
           y="0.5"
-          rx="12"
+          rx="0"
           height="99%"
-          stroke="#27272a"
+          stroke="#393939"
           width="466"
           fill="#00000000"
           stroke-opacity="1"
@@ -184,7 +184,7 @@
         x="224.01"
         y="12.5"
         data-testid="commits"
-      >787</text>
+      >789</text>
     </g>
   </g><g transform="translate(0, 50)">
     <g class="stagger" style="animation-delay: 750ms" transform="translate(25, 0)">
@@ -199,7 +199,7 @@
         x="224.01"
         y="12.5"
         data-testid="prs"
-      >29</text>
+      >76</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
@@ -214,7 +214,7 @@
         x="224.01"
         y="12.5"
         data-testid="issues"
-      >86</text>
+      >89</text>
     </g>
   </g><g transform="translate(0, 100)">
     <g class="stagger" style="animation-delay: 1050ms" transform="translate(25, 0)">
@@ -229,7 +229,7 @@
         x="224.01"
         y="12.5"
         data-testid="contribs"
-      >9</text>
+      >31</text>
     </g>
   </g>
     </svg>

@@ -1,6 +1,7 @@
 import { api, pin, topLangs, type ApiResult } from "@stats-organization/github-readme-stats-core";
 import { generateSnakeAnimation, type DrawOptions } from "generate-snake-animation";
 import { banner } from "./banner";
+import { stack } from "./stack";
 import { theme, type Mode } from "./theme";
 
 const username = "Ikaleio";
@@ -39,7 +40,7 @@ const cards: { name: string; render: Renderer; options: Record<string, string> }
 ];
 
 async function renderCard(card: (typeof cards)[number], mode: Mode) {
-  const query = { username, bg_color: "00000000", border_radius: "12", ...cardColors(mode), ...card.options };
+  const query = { username, bg_color: "00000000", border_radius: "0", ...cardColors(mode), ...card.options };
   const result = await card.render(query, token);
   // The renderer returns an error card instead of throwing; fail so a broken card is never committed.
   if (result.status?.startsWith("error") || !result.content) {
@@ -84,7 +85,8 @@ async function renderSnake() {
 
 await Promise.all([
   ...modes.map((mode) => Bun.write(`assets/banner-${mode}.svg`, banner(mode))),
+  ...modes.map((mode) => Bun.write(`assets/stack-${mode}.svg`, stack(mode))),
   ...cards.flatMap((card) => modes.map((mode) => renderCard(card, mode))),
   renderSnake(),
 ]);
-console.log(`Generated banners, ${cards.length * modes.length} cards and snakes`);
+console.log(`Generated banners, stack strips, ${cards.length * modes.length} cards and snakes`);
