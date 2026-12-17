@@ -23,7 +23,7 @@
 <h2 align="center">Projects · 项目</h2>
 
 <p align="center">
-  <a href="https://github.com/Ikaleio/Dubias"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/pin-Dubias-dark.svg"><img alt="Dubias" src="assets/cards/pin-Dubias-light.svg"></picture></a>
+  <a href="https://github.com/Ikaleio/Dubias"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/pin-lm-detector-dark.svg"><img alt="Dubias" src="assets/cards/pin-lm-detector-light.svg"></picture></a>
   <a href="https://github.com/Ikaleio/monoize"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/pin-monoize-dark.svg"><img alt="monoize" src="assets/cards/pin-monoize-light.svg"></picture></a>
 </p>
 
